@@ -4,6 +4,7 @@
 #include <rlgl.h>
 #include <vector>
 
+// Function that draws all planets
 void DrawPlanet(Mesh mesh, Material material,
     float radius,
     float pivotSpeed,
@@ -42,6 +43,7 @@ void DrawPlanet(Mesh mesh, Material material,
 
 int main()
 {
+    // Variables for the planet radius
     const float sunRad = 5.0f;
     const float mercuryRad = 0.5f;
     const float venusRad = 1.0f;
