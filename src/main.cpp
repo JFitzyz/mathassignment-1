@@ -17,7 +17,7 @@ void DrawPlanet(Mesh mesh, Material material,
     Matrix scale = MatrixScale(radius, radius, radius);
 
 
-    Matrix pivotRotation = MatrixRotateY(time * pivotSpeed);
+    Matrix pivotRotation = MatrixRotateZ(time * pivotSpeed);
 
     Matrix translation = MatrixTranslate(
         orbitOffset.x,
@@ -27,14 +27,9 @@ void DrawPlanet(Mesh mesh, Material material,
 
     Matrix orbitRotation = MatrixRotateY(time * orbitSpeed);
 
- 
-    Matrix matrix = MatrixMultiply(
-        orbitRotation,
-        MatrixMultiply(
-            translation,
-            MatrixMultiply(pivotRotation, scale)
-        )
-    );
+    Matrix matrix = MatrixMultiply(scale, pivotRotation);
+    matrix = MatrixMultiply(matrix, translation);
+    matrix = MatrixMultiply(matrix, orbitRotation);
 
     material.maps[MATERIAL_MAP_DIFFUSE].color = color;
 
@@ -64,7 +59,7 @@ int main()
 
     camera.up = Vector3UnitY;
 
-    camera.fovy = 90.0f;
+    camera.fovy = 75.0f;
     camera.projection = CAMERA_PERSPECTIVE;
 
     Mesh mesh = GenMeshSphere(1.0f, 16, 16);
